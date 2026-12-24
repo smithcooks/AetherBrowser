@@ -1,0 +1,4 @@
+# Required for x86_64-pc-windows-gnu: iced_aw declares crate-type = ["cdylib", "rlib"],
+# which causes MinGW ld.exe to hit the 65535 PE export ordinal limit unless auto-exports are excluded.
+[target.x86_64-pc-windows-gnu]
+rustflags = ["-C", "link-arg=-Wl,--exclude-all-symbols"]
